@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aquaconnect – Address Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="location.css" />
+</head>
+<body>
+  <main class="screen">
+    <header class="top">
+      <div class="brand">
+        <svg class="drop" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2C12 2 4.5 10 4.5 14.5a7.5 7.5 0 0 0 15 0C19.5 10 12 2 12 2z" fill="#0b2a5b"/>
+          <path d="M12 9c0 0-4 4.6-4 7.2a4 4 0 0 0 8 0C16 13.6 12 9 12 9z" fill="#1aa3e8"/>
+        </svg>
+        <span>Aquaconnect</span>
+      </div>
+      <div class="titlebar">
+        <button class="back" aria-label="Go back" onclick="history.back()">
+          <svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h1>Address Manager</h1>
+      </div>
+    </header>
+
+    <section class="mapwrap">
+      <div id="map" aria-label="Delivery map"></div>
+
+      <div class="gps" id="gpsBadge">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="2"/></svg>
+        <span id="gpsText">GPS Accurately Locked</span>
+      </div>
+
+      <button class="layers" id="layersBtn" aria-label="Switch map layer">
+        <svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z M3 12.500l9 5 9-5 M3 16.500l9 5 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      </button>
+
+      <div class="pin" id="pin" aria-hidden="true">
+        <svg viewBox="0 0 64 80"><path d="M32 0C14.300 0 0 14.300 0 32c0 22 32 48 32 48s32-26 32-48C64 14.300 49.700 0 32 0z" fill="#0b4f8a"/><path d="M32 16c0 0-10 11.500-10 18a10 10 0 0 0 20 0c0-6.500-10-18-10-18z" fill="#fff"/></svg>
+      </div>
+
+      <div class="hint">
+        <i class="dot"></i><span>Drag map to readjust delivery pin</span>
+        <button type="button" id="recenter">Recentralize</button>
+      </div>
+    </section>
+
+    <section class="labels">
+      <span class="lab-title">Label<br />as:</span>
+      <div class="chips" id="chips" role="radiogroup" aria-label="Address label">
+        <button type="button" class="chip active" role="radio" aria-checked="true" data-label="Home">
+          <svg viewBox="0 0 24 24"><path d="M3 11.500 12 4l9 7.500V21h-6v-6H9v6H3z" fill="currentColor"/></svg>Home
+        </button>
+        <button type="button" class="chip" role="radio" aria-checked="false" data-label="Office">
+          <svg viewBox="0 0 24 24"><path d="M3 21V5h10v16M13 9h8v12M6 8h2M6 12h2M6 16h2M10 8h1M10 12h1M10 16h1M16 13h2M16 17h2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Office
+        </button>
+        <button type="button" class="chip two" role="radio" aria-checked="false" data-label="Site / Factory">
+          <svg viewBox="0 0 24 24"><path d="M2 21V9l6 4V9l6 4V4h4v17z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Site /<br />Factory</span>
+        </button>
+      </div>
+    </section>
+
+    <form id="addrForm" class="card" novalidate>
+      <h2>
+        <svg viewBox="0 0 24 24"><path d="M12 22s7-6.200 7-12a7 7 0 0 0-14 0c0 5.800 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.500" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        Delivery Address Details
+      </h2>
+
+      <div class="field">
+        <label for="house">House / Flat / Block Number</label>
+        <input id="house" placeholder="e.g. Flat 4B, Block 2" autocomplete="address-line2" />
+        <small class="error"></small>
+      </div>
+      <div class="field">
+        <label for="street">Street / Estate Name</label>
+        <input id="street" placeholder="e.g Ocean Palm Estate, Lekki Phase 1" autocomplete="address-line1" />
+        <small class="error"></small>
+      </div>
+      <div class="field">
+        <label for="notes">Landmark &amp; Delivery Notes</label>
+        <input id="notes" placeholder="e.g. Opposite green gate, call security at gate" />
+      </div>
+    </form>
+
+    <button class="save" type="submit" form="addrForm">
+      <svg viewBox="0 0 24 24"><path d="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 3v5h7V3M8 21v-7h8v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      Save Address
+    </button>
+    <div class="toast" id="toast" role="status"></div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
