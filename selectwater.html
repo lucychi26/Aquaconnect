@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./waterstyle.css">
+    <script src="./javescript/aap.js" defer></script>
+    <title>Select Water</title>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+    <div class="main-header">
+  <div class="logo"><img src="./images/9062f24b5f204db5c679a6136927b4794246f663.png" alt="" style="width: 100px;"></div>
+
+ <nav class="nav-links">
+        <a href="#" class="active">Home</a>
+        <a href="#">Orders</a>
+        <a href="#">Wallet</a>
+        <a href="#">Profile</a>
+    </nav>
+
+    <div class="profile">👤</div>
+
+    </div>
+  
+</header>
+
+<!-- SCREEN 1: SELECT WATER -->
+
+<section class="page active" id="waterPage">
+
+    
+
+    <h2 class="page-title">Select Water</h2>
+
+    <div class="location">
+        <div>
+            📍 DELIVERING TO
+            <strong>Lekki Phase 1, Lagos</strong>
+        </div>
+        <a href="#">Change</a>
+    </div>
+
+    <!-- PRODUCT 1 -->
+    <div class="product" data-price="3200">
+        <div class="product-top">
+            <div class="product-icon">▢</div>
+            <div class="product-info">
+                <h3>20L Treated Refill</h3>
+                <span class="tag">EXCHANGE</span>
+                <p>Multi-stage UV + RO sterilized fresh drinking water.</p>
+                <div class="price">₦3,200 / bottle</div>
+            </div>
+        </div>
+
+        <div class="product-bottom">
+            <strong>Subtotal: <span class="subtotal">₦6,400</span></strong>
+            <div class="quantity">
+                <button onclick="changeQty(this,-1)">−</button>
+                <span class="qty">2</span>
+                <button class="plus" onclick="changeQty(this,1)">+</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCT 2 -->
+    <div class="product" data-price="450">
+        <div class="product-top">
+            <div class="product-icon">▦</div>
+            <div class="product-info">
+                <h3>Pure Water Sachet Bag</h3>
+                <span class="tag">BEST VALUE</span>
+                <p>Bundle bag of 20 sachets (500ml each). Double-sealed.</p>
+                <div class="price">₦450 / bag</div>
+            </div>
+        </div>
+
+        <div class="product-bottom">
+            <strong>Subtotal: <span class="subtotal">₦4,500</span></strong>
+            <div class="quantity">
+                <button onclick="changeQty(this,-1)">−</button>
+                <span class="qty">10</span>
+                <button class="plus" onclick="changeQty(this,1)">+</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCT 3 -->
+    <div class="product" data-price="2800">
+        <div class="product-top">
+            <div class="product-icon">▣</div>
+            <div class="product-info">
+                <h3>Packaged Bottled Water</h3>
+                <span class="tag">PACK</span>
+                <p>Shrink-wrapped pack of 12 x 75cl premium bottled water.</p>
+                <div class="price">₦2,800 / pack</div>
+            </div>
+        </div>
+
+        <div class="product-bottom">
+            <strong>Subtotal: <span class="subtotal">₦0</span></strong>
+            <div class="quantity">
+                <button onclick="changeQty(this,-1)">−</button>
+                <span class="qty">0</span>
+                <button class="plus" onclick="changeQty(this,1)">+</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCT 4 -->
+    <div class="product" data-price="38000">
+        <div class="product-top">
+            <div class="product-icon">🚚</div>
+            <div class="product-info">
+                <h3>Bulk Clean Tanker Haulage</h3>
+                <span class="tag">DIRECT PUMPING</span>
+                <p>Clean treated drinking water delivered to your destination.</p>
+                <div class="price">From ₦38,000 / 5,000L</div>
+            </div>
+        </div>
+
+        <div class="product-bottom">
+            <strong>Subtotal: <span class="subtotal">₦0</span></strong>
+            <div class="quantity">
+                <button onclick="changeQty(this,-1)">−</button>
+                <span class="qty">0</span>
+                <button class="plus" onclick="changeQty(this,1)">+</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="info">
+        🔵 <strong>Unsure about volume?</strong><br>
+        Average 4-person family uses 3-5 x 20L refills per week.
+    </div>
+
+    <div class="summary">
+        <span>🟢 <b id="items">12</b> items selected</span>
+        <strong>Total: <span id="total">₦10,900</span></strong>
+    </div>
+
+    <button class="primary-btn" onclick="goToPayment()">
+        Find and Compare Suppliers
+    </button>
+
+</section>
+
+
+<!-- SCREEN 2: PAYMENT METHOD -->
+
+<section class="page" id="paymentPage">
+
+    <div class="back" onclick="goBack()">‹</div>
+
+    <h2 class="page-title">Payment method</h2>
+
+    <div class="payment-intro">
+        Add or Choose<br>
+        a payment method.
+    </div>
+
+    <div class="payment-option" onclick="selectPayment(this)">
+        <div class="icon">💳</div>
+        <div>
+            <h3>Add Card</h3>
+            <p>Pay securely with your debit or credit card.</p>
+        </div>
+    </div>
+
+    <div class="payment-option" onclick="selectPayment(this)">
+        <div class="icon">🏦</div>
+        <div>
+            <h3>Bank Transfer</h3>
+            <p>Make payment directly from your bank.</p>
+        </div>
+    </div>
+
+    <div class="payment-option" onclick="selectPayment(this)">
+        <div class="icon">💵</div>
+        <div>
+            <h3>Pay on Delivery</h3>
+            <p>Pay when your water order arrives.</p>
+        </div>
+    </div>
+
+    <button class="primary-btn" onclick="finishPayment()">
+        Next
+    </button>
+
+</section>
+
+
+
+
+</div>
+
+
+
+</body>
+</html>
