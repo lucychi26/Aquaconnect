@@ -5,44 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./waterstyle.css">
     <script src="./javescript/aap.js" defer></script>
-    <title>Select Water</title>
+    <title>Select Water - Aquaconnect</title>
 </head>
-
 <body>
 
 <div class="app">
 
-<header>
+<header id="mainHeader">
     <div class="main-header">
-  <div class="logo"><img src="./images/9062f24b5f204db5c679a6136927b4794246f663.png" alt="" style="width: 100px;"></div>
+        <div class="logo">
+            <img src="./images/9062f24b5f204db5c679a6136927b4794246f663.png" alt="Aquaconnect" style="width: 100px;">
+        </div>
 
- <nav class="nav-links">
-        <a href="#" class="active">Home</a>
-        <a href="#">Orders</a>
-        <a href="#">Wallet</a>
-        <a href="#">Profile</a>
-    </nav>
+        <nav class="nav-links">
+            <a href="./selectwater.html" class="active">Home</a>
+            <a href="#">Orders</a>
+            <a href="#">Wallet</a>
+            <a href="#">Profile</a>
+        </nav>
 
-    <div class="profile">👤</div>
-
+        <div class="profile">👤</div>
     </div>
-  
 </header>
 
 <!-- SCREEN 1: SELECT WATER -->
-
 <section class="page active" id="waterPage">
-
-    
 
     <h2 class="page-title">Select Water</h2>
 
     <div class="location">
         <div>
             📍 DELIVERING TO
-            <strong>Lekki Phase 1, Lagos</strong>
+            <strong id="selectedLocationText">Lekki Phase 1, Lagos</strong>
         </div>
-        <a href="#">Change</a>
+        <a href="./location.html">Change</a>
     </div>
 
     <!-- PRODUCT 1 -->
@@ -60,9 +56,9 @@
         <div class="product-bottom">
             <strong>Subtotal: <span class="subtotal">₦6,400</span></strong>
             <div class="quantity">
-                <button onclick="changeQty(this,-1)">−</button>
+                <button type="button" onclick="changeQty(this,-1)">−</button>
                 <span class="qty">2</span>
-                <button class="plus" onclick="changeQty(this,1)">+</button>
+                <button type="button" class="plus" onclick="changeQty(this,1)">+</button>
             </div>
         </div>
     </div>
@@ -82,9 +78,9 @@
         <div class="product-bottom">
             <strong>Subtotal: <span class="subtotal">₦4,500</span></strong>
             <div class="quantity">
-                <button onclick="changeQty(this,-1)">−</button>
+                <button type="button" onclick="changeQty(this,-1)">−</button>
                 <span class="qty">10</span>
-                <button class="plus" onclick="changeQty(this,1)">+</button>
+                <button type="button" class="plus" onclick="changeQty(this,1)">+</button>
             </div>
         </div>
     </div>
@@ -104,9 +100,9 @@
         <div class="product-bottom">
             <strong>Subtotal: <span class="subtotal">₦0</span></strong>
             <div class="quantity">
-                <button onclick="changeQty(this,-1)">−</button>
+                <button type="button" onclick="changeQty(this,-1)">−</button>
                 <span class="qty">0</span>
-                <button class="plus" onclick="changeQty(this,1)">+</button>
+                <button type="button" class="plus" onclick="changeQty(this,1)">+</button>
             </div>
         </div>
     </div>
@@ -126,9 +122,9 @@
         <div class="product-bottom">
             <strong>Subtotal: <span class="subtotal">₦0</span></strong>
             <div class="quantity">
-                <button onclick="changeQty(this,-1)">−</button>
+                <button type="button" onclick="changeQty(this,-1)">−</button>
                 <span class="qty">0</span>
-                <button class="plus" onclick="changeQty(this,1)">+</button>
+                <button type="button" class="plus" onclick="changeQty(this,1)">+</button>
             </div>
         </div>
     </div>
@@ -143,20 +139,23 @@
         <strong>Total: <span id="total">₦10,900</span></strong>
     </div>
 
-    <button class="primary-btn" onclick="goToPayment()">
-        Find and Compare Suppliers
+    <button type="button" class="primary-btn" onclick="goToReview()">
+        Review Delivery
     </button>
 
 </section>
 
-
 <!-- SCREEN 2: PAYMENT METHOD -->
-
 <section class="page" id="paymentPage">
 
-    <div class="back" onclick="goBack()">‹</div>
-
-    <h2 class="page-title">Payment method</h2>
+    <div class="page-top-bar">
+        <a href="./reviewpage/review.html" class="back-btn" aria-label="Back to Review Delivery">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 18l-6-6 6-6"/>
+            </svg>
+        </a>
+        <h2 class="page-title">Payment method</h2>
+    </div>
 
     <div class="payment-intro">
         Add or Choose<br>
@@ -187,18 +186,13 @@
         </div>
     </div>
 
-    <button class="primary-btn" onclick="finishPayment()">
-        Next
+    <button type="button" class="primary-btn" onclick="finishPayment()">
+        Place Order
     </button>
 
 </section>
 
-
-
-
 </div>
-
-
 
 </body>
 </html>

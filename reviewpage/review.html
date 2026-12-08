@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Delivery - Aquaconnect</title>
+    <link rel="stylesheet" href="./review.css">
+    <script src="./review.js" defer></script>
+</head>
+<body>
+
+<div class="app">
+
+    <main class="review-page">
+
+        <div class="page-header">
+            <a href="../selectwater.html" class="back-btn" aria-label="Back to Select Water">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </a>
+            <h2 class="page-title">Review Delivery</h2>
+        </div>
+
+        <div class="review-grid">
+
+            <!-- LEFT COLUMN -->
+            <div class="review-left">
+
+                <!-- SUPPLIER CARD -->
+                <div class="card supplier-box">
+                    <div class="supplier-badge-logo">
+                        <span>Treasure's</span>
+                        <small>WATER</small>
+                    </div>
+                    <div class="supplier-details">
+                        <div class="supplier-top-row">
+                            <h3 id="supplierName">Treasure's water lim.</h3>
+                            <span class="verified-tag">STERILE HUB</span>
+                        </div>
+                        <p class="supplier-sub" id="supplierDistance">📍 Lekki Hub • 1.4km from destination</p>
+                        <p class="supplier-rating">⭐ 4.9 <span>(210+ deliveries)</span></p>
+                    </div>
+                </div>
+
+                <!-- HYDRATION BASKET -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Hydration Basket</h3>
+                        <a href="../selectwater.html" class="edit-link">Edit items</a>
+                    </div>
+
+                    <div id="basketItemsList" class="basket-list">
+                        <div class="basket-item">
+                            <div class="item-thumb">▢</div>
+                            <div class="item-meta">
+                                <h4>2x 20L Canister Refill</h4>
+                                <p>100% UV + RO Sterilized Drinking Water</p>
+                                <span class="unit-price">₦3,200 / canister</span>
+                            </div>
+                            <div class="item-price">₦6,400</div>
+                        </div>
+
+                        <div class="basket-item">
+                            <div class="item-thumb">▦</div>
+                            <div class="item-meta">
+                                <h4>10x Pure Water Sachet Bags</h4>
+                                <p>20 Sachets / Bag • UV Treated</p>
+                                <span class="unit-price">₦450 / bag</span>
+                            </div>
+                            <div class="item-price">₦4,500</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="review-right">
+
+                <!-- DELIVERY LOCATION -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>📍 Delivery Location</h3>
+                        <a href="../location.html" class="edit-link">Change</a>
+                    </div>
+
+                    <div class="address-box">
+                        <span class="address-label">HOME DELIVERY</span>
+                        <p id="deliveryAddressText">Plot 14, Block 3, Lekki Phase 1, Lagos State</p>
+                    </div>
+                </div>
+
+                <!-- PAYMENT SUMMARY -->
+                <div class="card summary-card">
+                    <h3>Payment Summary</h3>
+
+                    <div class="summary-row">
+                        <span id="subtotalLabel">Item Subtotal (12 items)</span>
+                        <strong id="itemsSubtotal">₦10,900</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Logistics & Delivery Fee ⓘ</span>
+                        <strong id="deliveryFee">₦1,200</strong>
+                    </div>
+
+                    <hr class="divider">
+
+                    <div class="total-row">
+                        <div>
+                            <span class="total-title">Total Payable</span>
+                            <small class="vat-note">Inclusive of all standard VAT & levies</small>
+                        </div>
+                        <span class="total-amount" id="totalPayable">₦12,100</span>
+                    </div>
+
+                    <a href="../selectwater.html#payment" class="primary-btn">
+                        Next
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+</div>
+
+</body>
+</html>

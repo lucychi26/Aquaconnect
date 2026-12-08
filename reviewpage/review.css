@@ -1,0 +1,376 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fc;
+    color: #17212e;
+}
+
+.app {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 100vh;
+    margin: auto;
+    background: white;
+}
+
+.review-page {
+    padding: 35px 6% 60px;
+}
+
+.page-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 35px;
+}
+
+.back-btn {
+    position: absolute;
+    left: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #f0f6ff;
+    border: 1px solid #d9e7f7;
+    color: #17212e;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    z-index: 10;
+}
+
+.back-btn:hover {
+    background: #007dbb;
+    border-color: #007dbb;
+    color: #ffffff;
+    transform: translateX(-2px);
+    box-shadow: 0 4px 12px rgba(0, 125, 187, 0.25);
+}
+
+.back-btn:active {
+    transform: scale(0.95);
+}
+
+.page-title {
+    font-size: 30px;
+    color: #17212e;
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.review-left,
+.review-right {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e3e9f0;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.card-header h3 {
+    font-size: 17px;
+    color: #17212e;
+}
+
+.edit-link {
+    color: #007dbb;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.edit-link:hover {
+    text-decoration: underline;
+}
+
+.supplier-box {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #f8fbff;
+}
+
+.supplier-badge-logo {
+    width: 68px;
+    height: 68px;
+    background: #0b4f8a;
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-align: center;
+    padding: 6px;
+}
+
+.supplier-badge-logo span {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.supplier-badge-logo small {
+    font-size: 9px;
+    letter-spacing: 1px;
+    opacity: 0.85;
+    margin-top: 2px;
+}
+
+.supplier-details {
+    flex: 1;
+}
+
+.supplier-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.supplier-top-row h3 {
+    font-size: 17px;
+    color: #17212e;
+}
+
+.verified-tag {
+    background: #e6f5ff;
+    color: #007dbb;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.supplier-sub {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.supplier-rating {
+    font-size: 13px;
+    font-weight: bold;
+    color: #17212e;
+}
+
+.supplier-rating span {
+    color: #777;
+    font-weight: normal;
+}
+
+.basket-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.basket-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0f3f7;
+}
+
+.basket-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.item-thumb {
+    width: 52px;
+    height: 52px;
+    background: #eef6ff;
+    color: #007dbb;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.item-meta {
+    flex: 1;
+}
+
+.item-meta h4 {
+    font-size: 15px;
+    margin-bottom: 4px;
+    color: #17212e;
+}
+
+.item-meta p {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 4px;
+}
+
+.unit-price {
+    font-size: 11px;
+    color: #007dbb;
+    font-weight: bold;
+}
+
+.item-price {
+    font-size: 15px;
+    font-weight: bold;
+    color: #17212e;
+}
+
+.address-box {
+    background: #eef4ff;
+    padding: 16px 18px;
+    border-radius: 10px;
+}
+
+.address-label {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    color: #007dbb;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.address-box p {
+    font-size: 14px;
+    color: #17212e;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+.summary-card h3 {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 14px;
+}
+
+.summary-row strong {
+    color: #17212e;
+    font-size: 15px;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid #e6ecf2;
+    margin: 18px 0;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.total-title {
+    display: block;
+    font-size: 16px;
+    font-weight: bold;
+    color: #17212e;
+}
+
+.vat-note {
+    font-size: 11px;
+    color: #888;
+}
+
+.total-amount {
+    font-size: 24px;
+    font-weight: bold;
+    color: #007dbb;
+}
+
+.primary-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: #007dbb;
+    color: white;
+    border: none;
+    padding: 16px 25px;
+    width: 100%;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    background: #00649b;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 850px) {
+    .review-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        background: white;
+    }
+
+    .review-page {
+        padding: 20px;
+    }
+
+    .page-title {
+        font-size: 22px;
+    }
+
+    .back-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .total-amount {
+        font-size: 20px;
+    }
+}
