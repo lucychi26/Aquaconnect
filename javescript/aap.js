@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://onrender.com";
+const API_BASE_URL = "https://aquaconnect-backend-cy49.onrender.com";
 
 function getAuthHeaders() {
     const token = localStorage.getItem("token");
@@ -61,21 +61,31 @@ async function loadMarketplaceProducts() {
         const products = data.products || [];
         if (products.length === 0) return;
 
+        const fallbackProduct = products[0];
         const productCards = document.querySelectorAll(".product");
+
         productCards.forEach((card, index) => {
+            card.style.display = "";
+            const qtyEl = card.querySelector(".qty");
+            if (qtyEl) qtyEl.textContent = "0";
+
             const item = products[index];
             if (item) {
-                card.dataset.productId = item.product_id;
+                card.dataset.productId = item.product_id || item.id;
                 card.dataset.supplierId = item.supplier_id;
                 card.dataset.supplierName = item.business_name;
                 card.dataset.price = Number(item.price);
 
                 card.querySelector("h3").textContent = item.product_name;
-                if (item.product_description) {
-                    card.querySelector("p").textContent = item.product_description;
+                if (item.product_description || item.description) {
+                    card.querySelector("p").textContent = item.product_description || item.description;
                 }
                 card.querySelector(".price").textContent =
-                    `₦${Number(item.price).toLocaleString("en-NG")} / ${item.unit}`;
+                    `₦${Number(item.price).toLocaleString("en-NG")} / ${item.unit || item.unit_label || "unit"}`;
+            } else if (fallbackProduct) {
+                card.dataset.productId = fallbackProduct.product_id || fallbackProduct.id;
+                card.dataset.supplierId = fallbackProduct.supplier_id;
+                card.dataset.supplierName = fallbackProduct.business_name;
             }
         });
 
@@ -84,6 +94,7 @@ async function loadMarketplaceProducts() {
         console.warn("Using default HTML products:", err);
     }
 }
+
 
 function changeQty(button, amount) {
     const product = button.closest(".product");
@@ -101,6 +112,8 @@ function updateTotal() {
     let items = 0;
 
     document.querySelectorAll(".product").forEach(product => {
+        if (product.style.display === "none") return;
+
         const price = Number(product.dataset.price);
         const qty = Number(product.querySelector(".qty").textContent);
         const subtotal = price * qty;
@@ -122,6 +135,8 @@ function goToReview() {
     const supplierIds = new Set();
 
     document.querySelectorAll(".product").forEach(product => {
+        if (product.style.display === "none") return;
+
         const qty = Number(product.querySelector(".qty").textContent);
         if (qty > 0) {
             const supplierId = product.dataset.supplierId || "";
@@ -133,13 +148,18 @@ function goToReview() {
                 quantity: qty,
                 price: Number(product.dataset.price),
                 supplier_id: supplierId,
-                supplier_name: product.dataset.supplierName || "Treasure's water lim."
+                supplier_name: product.dataset.supplierName || "Verified Supplier"
             });
         }
     });
 
     if (selectedItems.length === 0) {
         alert("Please select at least 1 water item.");
+        return;
+    }
+
+    if (selectedItems.some(item => !item.supplier_product_id)) {
+        alert("Please wait 2 seconds for live supplier products to finish loading, then select your items.");
         return;
     }
 
@@ -189,14 +209,22 @@ async function finishPayment() {
         return;
     }
 
+    const validItems = savedOrder
+        .filter(item => item.supplier_product_id && Number(item.quantity) > 0)
+        .map(item => ({
+            supplier_product_id: item.supplier_product_id,
+            quantity: Number(item.quantity)
+        }));
+
+    if (validItems.length === 0) {
+        alert("No valid order items found. Please select your water items again.");
+        window.location.href = "./selectwater.html";
+        return;
+    }
+
     const payload = {
         address_id: addressId,
-        items: savedOrder
-            .filter(item => item.supplier_product_id)
-            .map(item => ({
-                supplier_product_id: item.supplier_product_id,
-                quantity: item.quantity
-            }))
+        items: validItems
     };
 
     const nextBtn = document.querySelector("#paymentPage .primary-btn");
@@ -223,8 +251,13 @@ async function finishPayment() {
             return;
         }
 
+        // Save the newly created order & payment method so order.html can display live status
+        localStorage.setItem("latestOrder", JSON.stringify(data.order || {}));
+        localStorage.setItem("selectedPaymentMethod", selectedMethod);
         localStorage.removeItem("selectedWaterOrder");
-        alert(`Order placed successfully! (${selectedMethod})`);
+
+        // Redirect to the Order Status confirmation page
+        window.location.href = "./order.html";
     } catch (err) {
         console.error("Order submission error:", err);
         alert("Network error while placing your order. Please try again.");

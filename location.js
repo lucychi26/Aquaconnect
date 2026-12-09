@@ -1,3 +1,6 @@
+const API_BASE_URL = "https://aquaconnect-backend-cy49.onrender.com";
+
+
 // Default location: Lekki, Lagos
 const DEFAULT = [6.4474, 3.4720];
 const $ = (id) => document.getElementById(id);
@@ -8,7 +11,7 @@ const map = L.map("map", { zoomControl: false, attributionControl: false }).setV
 
 const layers = [
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }),
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 }),
+  L.tileLayer("https://arcgisonline.com{z}/{y}/{x}", { maxZoom: 19 }),
 ];
 let layerIdx = 0;
 layers[0].addTo(map);
@@ -75,30 +78,97 @@ $("street").addEventListener("blur", () => check($("street"), "Enter your street
   })
 );
 
-$("addrForm").addEventListener("submit", (e) => {
+$("addrForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const ok = [check($("house"), "Enter your house, flat or block number."),
-              check($("street"), "Enter your street or estate name.")].every(Boolean);
-  if (!ok) { showToast("Please complete the required fields.", true); return; }
+  const ok = [
+    check($("house"), "Enter your house, flat or block number."),
+    check($("street"), "Enter your street or estate name.")
+  ].every(Boolean);
+
+  if (!ok) {
+    showToast("Please complete the required fields.", true);
+    return;
+  }
+
+  const token = localStorage.getItem("token");
+  if (!token) {
+    showToast("Please log in first to save your address.", true);
+    setTimeout(() => { window.location.href = "login.html"; }, 1200);
+    return;
+  }
 
   const c = map.getCenter();
-  const address = {
-    id: Date.now(),
-    label: document.querySelector(".chip.active").dataset.label,
-    house: $("house").value.trim(),
-    street: $("street").value.trim(),
-    notes: $("notes").value.trim(),
-    lat: +c.lat.toFixed(6),
-    lng: +c.lng.toFixed(6),
-  };
+  const activeChip = document.querySelector(".chip.active");
+  const label = activeChip ? activeChip.dataset.label : "Home";
+  const house = $("house").value.trim();
+  const street = $("street").value.trim();
+  const notes = $("notes").value.trim();
+
+  const addressLine = `${house}, ${street}${notes ? " (" + notes + ")" : ""}`;
+  const city = "Lagos";
+  const state = "Lagos";
+
+  const submitBtn = $("addrForm").querySelector('button[type="submit"], .primary, .save-btn');
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Saving Address...";
+  }
+
   try {
-    const list = JSON.parse(localStorage.getItem("aqua_addresses") || "[]");
-    list.push(address);
-    localStorage.setItem("aqua_addresses", JSON.stringify(list));
-  } catch (_) { /* storage unavailable; demo continues */ }
-  console.log("Saved address", address); // send to your API here
-  showToast(`${address.label} address saved`);
-  e.target.reset();
+    const res = await fetch(`${API_BASE_URL}/api/customers/addresses`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        address_line: addressLine,
+        city: city,
+        state: state,
+        latitude: +c.lat.toFixed(6),
+        longitude: +c.lng.toFixed(6),
+        is_default: true
+      })
+    });
+
+    const data = await res.json();
+
+    if (res.status === 401) {
+      showToast("Session expired. Please log in again.", true);
+      setTimeout(() => { window.location.href = "login.html"; }, 1200);
+      return;
+    }
+
+    if (!res.ok) {
+      showToast(data.message || "Could not save address.", true);
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Save Address";
+      }
+      return;
+    }
+
+    // Save address details so selectwater.html, review.html, and order checkout use them automatically
+    const savedAddressObj = data.address || {};
+    const formattedDisplay = `${addressLine}, ${city}`;
+    localStorage.setItem("deliveryAddress", formattedDisplay);
+    if (savedAddressObj.id) {
+      localStorage.setItem("deliveryAddressId", savedAddressObj.id);
+    }
+
+    showToast(`${label} address saved!`);
+
+    setTimeout(() => {
+      window.location.href = "selectwater.html";
+    }, 900);
+  } catch (err) {
+    console.error("Address save error:", err);
+    showToast("Network error while saving address.", true);
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Save Address";
+    }
+  }
 });
 
 let tt;
