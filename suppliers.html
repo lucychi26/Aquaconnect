@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aquaconnect</title>
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+    <main class="app">
+        <!--Header-->
+        <header class="header">
+            <a href="Index.html" class="brand">
+                <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z" fill="currentcolor"/></svg>
+                </svg>
+                <span>Aquaconnect</span>
+            </a>
+            <h1 class="page-title">Verified Water Suppliers</h1>
+        </header>
+        <!--Search-->
+        <div class="Search">
+            <input type="text" id="Searchinput" placeholder="Search for Suppliers" aria-label="search for Suppliers">
+            <button type="button" class="search-btn" aria-label="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentcolor" stroke-width="2"/>
+                    <line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentcolor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+        <!--Filters-->
+        <div class="filters">
+            <button type="button" class="chip active">All</button>
+            <button type="button" class="chip">Prices</button>
+            <button type="button" class="chip">Delivery Time</button>
+            <button type="button" class="chip">Ratings</button>
+        </div>
+        <!--Supplier List-->
+        <section class="supplier-list" id="Supplierlist">
+            <!--card 1-->
+            <article class="card">
+                <div class="logo logo-dark">
+                    <span class="logo-name">Precious</span>
+                    <span class="logo-sub">O &amp; co.</span>
+                </div>
+                <div class="info">
+                    <h2 class="name">Percious O &amp; co.</h2>
+                    <div class="bar"></div>
+                    <p class="location">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7co -8 7-13a7 7 0 0 0-7-7" fill="currentcolor"/></svg>
+                        Irepodun, Kwara State   
+                    </p>
+                    <p class="deliveries">500+ Deliveries made</p>
+                </div>
+                <div class="side">
+                    <span class="truck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11v9H3zM14 8h413 3v3h-7zM7 19a2 2010 0-4 2 2 0 0 0 0 4zm10 0a2 2 0 1 0-4 2 2 0 0 0 0 4z " fill="currentcolor"/></svg></span>
+                    <span class="rating">&#9733; 4.5</span>
+                </div>
+            </article>
+            <!--card 2-->
+            <article class="card">
+                <div class="logo logo-dark">
+                    <span class="logo-name">Bammy's</span>
+                    <span class="logo-sub">H2O &amp; co.</span>
+                </div>
+                <div class="info">
+                    <h2 class="name">Bammy's H2O &amp; co.</h2>
+                    <div class="bar"></div>
+                    <p class="location">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7co 5 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentcolor"/></svg>
+                        Lekki, Lagos State
+                    </p>
+                    <p class="deliveries">500+ Deliveries made</p>
+                </div>
+                <div class="side">
+                    <span class="truck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11v9H3zM14 8h413 3v3h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm10 0a2 2 0 1 0-4 2 2 0 0 0 0 4z " fill="currentcolor"/></svg></span>
+                    <span class="rating">&#9733; 4.5</span>
+                </div>
+            </article>
+            <!--card 3-->
+            <article class="card">
+                <div class="logo logo-light">
+                    <span class="logo-name">Manny's </span>
+                    <span class="logo-sub">Pure &amp; co.</span>
+                </div>
+                <div class="info">
+                    <h2 class="name">Manny's water's &amp; co.</h2>
+                    <div class="bar"></div>
+                    <p class="location">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7co 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 0 1 1 12 6.5a2. 5 2.5 0 0 1 0 5z" fill="currentcolor"/></svg>
+                        Lekki, Lagos State 
+                    </p>
+                    <p class="deliveries">500+ Deliveries made</p>
+                </div>
+                <div class="side">
+                    <span class="truck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11v9H3zM14 8h413 3v3h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm10 0a2 2 0 1 0-4 2 2 0 0 0 0 4z " fill="currentcolor"/></svg></span>
+                    <span class="rating">&#9733; 4.5</span>
+                </div>
+            </article>
+            <!--card 4-->
+            <article class="card">
+                <div class="logo logo-mid">
+                    <span class="logo-name">Treasure's</span>
+                    <span class="logo-sub">Water Ltd</span>
+                </div>
+                <div class="info">
+                    <h2 class="name">Treasure's water's lim.</h2>
+                    <div class="bar"></div>
+                    <p class="location">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7co 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentcolor"/></svg>
+                        Lekki, Lagos State 
+                    </p>
+                    <p class="deliveries">500+ Deliveries made</p>
+                </div>
+                <div class="side">
+                    <span class="truck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11v9H3zM14 8h413 3v3h-7zM7 19a2 2 0 1 0-4 2 2 0 0 0 0 4zm10 0a2 2 0 1 0-4 2 2 0 0 0 0 4z" fill="currentcolor"/></svg></span>
+                    <span class="rating">&#9733; 4.5</span>
+                </div>
+            </article>
+            <!--card 5-->
+            <article class="card">
+                <div class="logo logo-light">
+                    <span class="logo-name script">seyi</span>
+                    <span class="logo-sub">Hydro clean &amp; co.</span>
+                </div>
+                <div class="info">
+                    <h2 class="name">seyi Hydro clean &amp; co.</h2>
+                    <div class="bar"></div>
+                    <p class="location">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7co 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentcolor"/></svg>
+                        Lekki, Lagos State   
+                    </p>
+                    <p class="deliveries">500+ Deliveries made</p>
+                </div>
+                <div class="side">
+                    <span class="truck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11v9H3zM14 8h413 3v3h-7zM7 19a2 2 0 1 0-4 2 2 0 0 0 0 4zm10 0a2 2 0 1 0-4 2 2 0 0 0 0 4z " fill="currentcolor"/></svg></span>
+                    <span class="rating">&#9733; 4.5</span>
+                </div>
+            </article>
+        </section>
+    </main>
+    <script src="assets/script.js"></script>
+</body>
+</html>
