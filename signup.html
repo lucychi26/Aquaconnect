@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aquaconnect – Create Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+SC:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="signup.css" />
+</head>
+<body>
+  <main class="screen">
+    <header class="brand">
+      <svg class="drop" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2C12 2 4.5 10 4.5 14.5a7.5 7.5 0 0 0 15 0C19.5 10 12 2 12 2z" fill="#0b2a5b"/>
+        <path d="M12 9c0 0-4 4.6-4 7.2a4 4 0 0 0 8 0C16 13.6 12 9 12 9z" fill="#1aa3e8"/>
+      </svg>
+      <span>Aquaconnect</span>
+    </header>
+
+    <section class="intro">
+      <h1>Create Account</h1>
+      <p>Join in and let’s solve your water<br />problem with just one click.</p>
+    </section>
+
+    <form id="signup" novalidate>
+
+ <div class="field">
+        <label for="name">Name</label>
+        <div class="input">
+          <!-- <svg viewBox="0 0 24 24" class="ico"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg> -->
+          <input id="name" type="name" autocomplete="name" />
+        </div>
+        <small class="error" data-for="name"></small>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <div class="input">
+          <svg viewBox="0 0 24 24" class="ico"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <input id="email" type="email" placeholder="you@example.com" autocomplete="email" />
+        </div>
+        <small class="error" data-for="email"></small>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone</label>
+        <div class="input">
+          <span class="code">+234</span>
+          <input id="phone" type="tel" inputmode="numeric" placeholder="80******78" autocomplete="tel-national" maxlength="11" />
+        </div>
+        <small class="error" data-for="phone"></small>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input">
+          <svg viewBox="0 0 24 24" class="ico"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <input id="password" type="password" placeholder="Create a strong password" autocomplete="new-password" />
+          <button type="button" class="eye" data-target="password" aria-label="Show password">
+            <svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path class="slash" d="M4 4l16 16" stroke="currentColor" stroke-width="1.8"/></svg>
+          </button>
+        </div>
+        <div class="strength" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <small class="error" data-for="password"></small>
+      </div>
+
+      <div class="field">
+        <label for="confirm">Confirm password</label>
+        <div class="input">
+          <svg viewBox="0 0 24 24" class="ico"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <input id="confirm" type="password" placeholder="Re-enter your password" autocomplete="new-password" />
+          <button type="button" class="eye" data-target="confirm" aria-label="Show password">
+            <svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path class="slash" d="M4 4l16 16" stroke="currentColor" stroke-width="1.8"/></svg>
+          </button>
+        </div>
+        <small class="error" data-for="confirm"></small>
+      </div>
+
+      <button type="button" class="primary">Create Account</button>
+      <p id="status" role="status"></p>
+    </form>
+
+    <div class="divider"><span>Or continue with</span></div>
+
+    <div class="social">
+      <button type="button" class="soc">
+        <svg viewBox="0 0 48 48" width="30" height="30"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+        <span>Google</span>
+      </button>
+      <button type="submit" class="soc">
+        <svg viewBox="0 0 24 24" width="30" height="30"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.8c-1.7 0-3.2 1-4.1 2.5-1.8 3-.5 7.5 1.3 10 .8 1.2 1.8 2.5 3.100 2.500 1.200 0 1.700-.8 3.200-.8s1.900.8 3.200.8 2.200-1.200 3-2.400c1-1.400 1.400-2.700 1.400-2.800-.1 0-2.700-1-2.700-3.800zM14 5.300c.7-.8 1.100-1.900 1-3-1 0-2.100.7-2.800 1.500-.6.700-1.200 1.800-1 2.900 1.100.1 2.100-.6 2.800-1.400z"/></svg>
+        <span>Apple</span>
+      </button>
+    </div>
+
+    <p class="login">Already have an account? <a href="login.html">Log in</a></p>
+</main>
+<script src="signup.js"></script>
+</body>
+</html>

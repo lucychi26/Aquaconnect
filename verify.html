@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Verification page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Sansita:ital,wght@0,400;0,700;0,800;0,900;1,400;1,700;1,800;1,900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Sura:wght@400;700&display=swap" rel="stylesheet">
      <link rel="stylesheet" href="styles.css">
      <link
       rel="stylesheet"
@@ -27,12 +30,17 @@
         <input type="text" inputmode="numeric" maxlength="1" class="ot">
         <input type="text" inputmode="numeric" maxlength="1" class="ot">
     </div>
+    <span class="otp-error" style="color: red; font-size: 15.8px;"></span>
     <div class="para">
-        <p class="para-1">Resending code in <span>00:30</span></p>
+        <p class="para-1">Resending code in <span>00:60</span></p>
         <button class="para-2"> Resend</button>
     </div>
+    <span class="new-otp" style="color: blue; font-size: 15.8px; display: flex; justify-content: center;"></span>
     </div>
-    <button class="login login-1">Verify</button>
-    <button class="login login-2">Back</button>
+    <div class="verily">
+    <button type="button" class="login login-1">Verify</button>
+    <button type="button" class="login login-2">Back</button>
+    </div>
+    <script src="verify.js"></script>
 </body>
 </html>

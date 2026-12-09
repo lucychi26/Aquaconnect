@@ -190,6 +190,14 @@ color: #fff;
 .deliveries{
     font-size: 0.85rem;
     color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+}
+.deliveries a {
+    text-decoration: none;
+    background-color: var(--blue);
+    border-radius: 6px;
+    padding: 5px 7px;
 }
 .side{
     display: flex;
